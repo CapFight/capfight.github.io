@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07070c">
+    <meta name="robots" content="noindex, follow">
+    <title>Страница не найдена | CapFight</title>
+    <meta name="description" content="Такой страницы на CapFight нет. Вернитесь на главную или начните тренировку капчи.">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/img/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/error/style.css">
+</head>
+
+<body>
+    <canvas id="bgStars"></canvas>
+
+    <header class="top">
+        <a class="logo" href="/" title="CapFight">CAPFIGHT</a>
+    </header>
+
+    <main>
+        <section class="panel">
+            <span class="eyebrow">Ошибка 404</span>
+            <div class="code" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+            <h1>Страница не найдена</h1>
+            <p class="lead">Похоже, капча введена неверно: такой страницы на CapFight нет или она переехала. Введи цифры сверху и вернёмся на главную.</p>
+
+            <form class="captcha" id="capForm" autocomplete="off">
+                <input id="capInput" type="text" inputmode="numeric" maxlength="3" placeholder="Введи цифры" aria-label="Введи цифры 404">
+                <button class="btn" type="submit">Принять</button>
+            </form>
+            <p class="status" id="capStatus" role="status" aria-live="polite"></p>
+
+            <div class="actions">
+                <a class="btn ghost" href="/">На главную</a>
+                <a class="btn ghost" href="/captcha/">Треня капчи</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">&copy; <span id="year">2025</span> | CapFight.</footer>
+
+    <script src="/error/script.js"></script>
+</body>
+
+</html>
