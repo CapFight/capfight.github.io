@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07070c">
+    <title>Треня капчи Arizona / Rodina RP онлайн | CapFight</title>
+    <meta name="description" content="CapFight: треня капчи для Arizona RP и Rodina RP онлайн: реалистичные режимы, статистика, мобильная версия. Прокачай скорость ввода и лови дома и бизнесы.">
+    <meta name="author" content="Luffich">
+    <meta name="application-name" content="CapFight">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://capfight.xyz/">
+    <link rel="alternate" hreflang="ru" href="https://capfight.xyz/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CapFight">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://capfight.xyz/">
+    <meta property="og:title" content="CapFight: треня капчи для Arizona / Rodina RP">
+    <meta property="og:description" content="Тренировка капчи для Arizona RP и Rodina RP: реалистичные режимы, статистика прогресса, мобильная версия. Увеличивай скорость ввода и лови дома и бизнесы.">
+    <meta property="og:image" content="https://capfight.xyz/img/cap.png">
+    <meta property="og:image:width" content="1918">
+    <meta property="og:image:height" content="948">
+    <meta property="og:image:alt" content="Треня капчи CapFight для Arizona и Rodina RP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CapFight: треня капчи для Arizona / Rodina RP">
+    <meta name="twitter:description" content="Реалистичная тренировка капчи для Arizona RP и Rodina RP с статистикой и мобильной версией.">
+    <meta name="twitter:image" content="https://capfight.xyz/img/cap.png">
+    <meta name="twitter:image:alt" content="Треня капчи CapFight для Arizona и Rodina RP">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/c-pro.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/c-pro.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CapFight", "url": "https://capfight.xyz/", "inLanguage": "ru"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CapFight", "url": "https://capfight.xyz/captcha/", "description": "Онлайн-тренировка капчи для Arizona RP и Rodina RP.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "inLanguage": "ru", "author": {"@type": "Person", "name": "Luffich"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое CapFight?", "acceptedAnswer": {"@type": "Answer", "text": "CapFight это онлайн-тренажёр капчи для Arizona RP и Rodina RP. Реалистичные режимы тренировки, уровни сложности, статистика прогресса и мобильная версия помогают быстрее и точнее вводить капчу."}}, {"@type": "Question", "name": "Как улучшить скорость ввода капчи в Arizona/Rodina RP?", "acceptedAnswer": {"@type": "Answer", "text": "Тренируйтесь регулярно: начните с обычного режима и постепенно переходите к более сложным. Следите за прогрессом в статистике и ставьте новые рекорды скорости и точности."}}, {"@type": "Question", "name": "Можно ли тренировать капчу с телефона?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В CapFight есть мобильная капча как на Rodina и Arizona RP, а ввод можно делать с экранной цифровой клавиатуры или системной клавиатуры телефона."}}, {"@type": "Question", "name": "Что такое Cap Helper?", "acceptedAnswer": {"@type": "Answer", "text": "Cap Helper это скрипт для MoonLoader для ловли домов и бизнесов на Rodina RP. В нём собраны HouseInfo и BusinessInfo, статистика ловли, тренировка капчи, метка на транспорт, карта на экране и другие функции."}}, {"@type": "Question", "name": "Как установить Cap Helper?", "acceptedAnswer": {"@type": "Answer", "text": "Скачайте файл CapHelper.lua на этой странице и положите его в папку moonloader. В игре меню скрипта открывается командой /ch."}}, {"@type": "Question", "name": "Для каких серверов подходит тренажёр?", "acceptedAnswer": {"@type": "Answer", "text": "Тренировка рассчитана на Arizona RP и Rodina RP. В меню тренировки можно переключаться между стилем Родины и Аризоны."}}, {"@type": "Question", "name": "Какие режимы есть в тренировке капчи?", "acceptedAnswer": {"@type": "Answer", "text": "На странице тренировки есть режимы N/E, PayDay (уровни Low, Medium, Hard, Normal) и Fast, а также AutoZero, тренировка первого символа и имитация лага. Результаты видны в статистике: процент верных капч, средний ввод и рекорд."}}]}</script>
+</head>
+
+<body>
+    <canvas id="bgStars"></canvas>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">CAPFIGHT</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Функционал</a>
+                <a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Преимущества</a>
+                <a href="#styles"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="11" r="1.1"/><circle cx="12" cy="7.6" r="1.1"/><circle cx="16" cy="11" r="1.1"/><path d="M12 21c-1.6 0-2.2-1.6-1.2-2.6 1-1 .2-2.4-1.3-2.4"/></svg>Стили тем</a>
+                <a href="#caphelper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Cap Helper</a>
+                <a href="#author"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Автор</a>
+            </div>
+            <a href="/captcha/" class="nav-cta" title="Треня капчи онлайн"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Треня капчи</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="eyebrow">Arizona · Rodina RP</span>
+                <h1>CAPFIGHT<span class="h1-kw">Треня капчи для Arizona/Rodina RP</span></h1>
+                                <p>Стань мастером ввода капчи и обгоняй конкурентов!</p>
+                <a href="/captcha/" class="cta-button" title="Треня капчи онлайн">Начать треню капчи</a>
+            </div>
+        </div>
+    </section>
+
+    <aside class="advertisement" aria-label="Реклама">
+        <span class="ad-tag">Реклама</span>
+        <button class="ad-close" type="button" onclick="closeAd()" aria-label="Закрыть рекламу">✕</button>
+        <a class="ad-card" href="https://t.me/rodina_script/125" target="_blank" rel="noopener sponsored">
+            <span class="ad-pic"><img src="img/caphelper.png" alt="Cap Helper" onerror="this.parentNode.style.display='none'"></span>
+            <span class="ad-info"><b>Cap Helper</b><small>Хелпер для ловли Rodina RP</small></span>
+            <span class="ad-btn">Открыть в Telegram</span>
+        </a>
+        <a class="ad-btn ad-dl" href="https://github.com/Luffich/CH/raw/refs/heads/main/update/CapHelper.lua" download="CapHelper.lua" data-ch-download rel="noopener">Скачать скрипт</a>
+    </aside>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Почему CapFight?</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+                    <h3>Максимальная скорость</h3>
+                    <p>Тренируйтесь на реалистичных симуляторах и достигайте рекордных результатов ввода капчи</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+                    <h3>Точность</h3>
+                    <p>Различные уровни сложности помогут вам достичь идеальной точности ввода</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg></span>
+                    <h3>Прогресс</h3>
+                    <p>Отслеживайте свои результаты и ставьте новые рекорды с детальной статистикой</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/></svg></span>
+                    <h3>Режимы</h3>
+                    <p>5 различных режимов тренировки для максимально эффективного прокачивания навыков</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"/></svg></span>
+                    <h3>Реалистичность</h3>
+                    <p>Полная симуляция игровых условий Arizona/Rodina RP для лучшей адаптации</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+                    <h3>Эффективность</h3>
+                    <p>Увеличьте шансы на успешную ловлю домов и бизнесов в 3 раза</p>
+                </div>
+                <div class="feature-card wide fade-in">
+                    <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+                    <h3>Адаптирован под мобильную версию</h3>
+                    <p>Полноценная тренировка на телефоне: мобильная капча как на Rodina и Arizona RP, удобная экранная цифровая клавиатура или системная клавиатура телефона на выбор</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <span class="stat-number">100%</span>
+                    <div class="stat-label">Реалистичность</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">5</span>
+                    <div class="stat-label">Режимов</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">24/7</span>
+                    <div class="stat-label">Доступность</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">1000+</span>
+                    <div class="stat-label">Пользователей</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="styles" id="styles">
+        <div class="container">
+            <h2 class="section-title fade-in">Множество Стилей</h2>
+            <p class="styles-subtitle fade-in">Выберите подходящий визуальный стиль для максимально комфортной тренировки</p>
+            <div class="styles-grid">
+                <div class="style-item featured fade-in">
+                    <div class="style-image">
+                        <img src="img/cap.png" alt="Треня капчи CapFight: основная тема, меню режимов" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <span class="badge">Основная тема</span>
+                        <h3>CapFight</h3>
+                        <p>Фирменный стиль сайта: стеклянные панели, бирюзовые акценты и звёздный фон. Меню режимов, игровой чат, статистика в реальном времени, переключение Родина / Аризона и экранная клавиатура на телефоне.</p>
+                        <ul class="chips">
+                            <li>Меню режимов</li>
+                            <li>Родина / Аризона</li>
+                            <li>Статистика</li>
+                            <li>Мобильная версия</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="style-item fade-in">
+                    <div class="style-image">
+                        <img src="img/style1.png" alt="Тема «Темный» для тренировки капчи Arizona и Rodina RP" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <h3>Темный</h3>
+                        <p>Тема для ночных тренировок с уменьшенной нагрузкой на глаза черно красная</p>
+                    </div>
+                </div>
+
+                <div class="style-item fade-in">
+                    <div class="style-image">
+                        <img src="img/style2.png" alt="Тема «Белый» для тренировки капчи Arizona и Rodina RP" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <h3>Белый</h3>
+                        <p>Элегантное сочетание белого фона с фиолетовыми акцентами для комфортного ввода капчи</p>
+                    </div>
+                </div>
+
+                <div class="style-item fade-in center-item">
+                    <div class="style-image">
+                        <img src="img/style3.png" alt="Тема «Синий» для тренировки капчи Arizona и Rodina RP" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <h3>Синий</h3>
+                        <p>Спокойный синий дизайн с минималистичным подходом для максимальной концентрации</p>
+                    </div>
+                </div>
+
+                <div class="style-item fade-in">
+                    <div class="style-image">
+                        <img src="img/style4.png" alt="Тема «Зеленый» для тренировки капчи Arizona и Rodina RP" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <h3>Зеленый</h3>
+                        <p>Свежий зеленый интерфейс с темными элементами для снижения нагрузки на глаза</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cap-helper" id="caphelper">
+        <div class="container">
+            <div class="ch-head fade-in">
+                <div class="ch-badges">
+                    <span class="ch-badge crown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>by Luffich</span>
+                    <span class="ch-badge" id="chVersion">v2.1</span>
+                    <span class="ch-badge">Rodina RP</span>
+                </div>
+                <h2 class="section-title">Cap Helper</h2>
+                <p class="ch-tagline">Всё для ловли домов и бизнесов в одном скрипте, а не в 20 файлах MoonLoader.</p>
+                <p class="ch-sub">Зачем собирать десятки скриптов, если можно пользоваться одним?</p>
+            </div>
+
+            <div class="ch-gallery fade-in" id="chGallery">
+                <div class="ch-tabs" role="tablist" aria-label="Вкладки Cap Helper">
+                    <button class="ch-tab active" type="button" role="tab" data-title="Главная"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>Главная</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Капча"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Капча</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Бинды"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg>Бинды</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Транспорт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg>Транспорт</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Другое"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Другое</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Скрипты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>Скрипты</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Статистика"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>Статистика</button>
+                    <button class="ch-tab" type="button" role="tab" data-title="Обновления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/></svg>Обновления</button>
+                    </div>
+                <div class="ch-stage">
+                    <button class="ch-arrow prev" type="button" aria-label="Предыдущая вкладка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <div class="ch-view" title="Нажмите, чтобы открыть на весь экран">
+                        <div class="ch-slide active" data-ph="img/caphelper/main.png"><img src="img/caphelper/main.png" alt="Cap Helper, вкладка Главная" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/captcha.png"><img src="img/caphelper/captcha.png" alt="Cap Helper, вкладка Капча" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/binds.png"><img src="img/caphelper/binds.png" alt="Cap Helper, вкладка Бинды" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/transport.png"><img src="img/caphelper/transport.png" alt="Cap Helper, вкладка Транспорт" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/other.png"><img src="img/caphelper/other.png" alt="Cap Helper, вкладка Другое" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/scripts.png"><img src="img/caphelper/scripts.png" alt="Cap Helper, вкладка Скрипты" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/stats.png"><img src="img/caphelper/stats.png" alt="Cap Helper, вкладка Статистика" decoding="async"></div>
+                        <div class="ch-slide" data-ph="img/caphelper/updates.png"><img src="img/caphelper/updates.png" alt="Cap Helper, вкладка Обновления" decoding="async"></div>
+                        <span class="ch-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+                    </div>
+                    <button class="ch-arrow next" type="button" aria-label="Следующая вкладка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+                <div class="ch-cap">
+                    <b class="ch-cap-title" id="chCapTitle">Главная</b>
+                    <span class="ch-count" id="chCount">1 / 8</span>
+                </div>
+            </div>
+
+            <div class="ch-actions fade-in">
+                <a href="https://github.com/Luffich/CH/raw/refs/heads/main/update/CapHelper.lua" class="cta-button ch-dl" id="chDownload" download="CapHelper.lua" data-ch-download rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span>Скачать скрипт</span>
+                    <em id="chDlVer">v2.1</em>
+                </a>
+                <a href="https://t.me/rodina_script/125" target="_blank" rel="noopener" class="cta-button ghost">Открыть в Telegram</a>
+            </div>
+
+            <div class="ch-body fade-in">
+                <p class="ch-lead">Комбайн для ловли на Rodina RP, в котором собрано дохера полезных функций, автоматизаций и инструментов. Скрипт постоянно развивается, старые функции дорабатываются, новые добавляются.</p>
+
+                <p class="ch-text">Большинство функций настраивается непосредственно через меню скрипта. Вместо того чтобы искать отдельные скрипты, проверять их совместимость и надеяться, что очередное обновление Родины ничего не сломает, всё находится в одном месте.</p>
+                <p class="ch-text">Скрипт продолжает развиваться, поэтому новые функции и доработки будут появляться и дальше.</p>
+
+                <div class="ch-info">
+                    <div class="ch-info-card">
+                        <span class="ch-info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 3z"/></svg></span>
+                        <small>Следить за обновлениями</small>
+                        <a href="https://t.me/rodina_script" target="_blank" rel="noopener">t.me/rodina_script</a>
+                    </div>
+                    <div class="ch-info-card">
+                        <span class="ch-info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+                        <small>Активация скрипта</small>
+                        <code>/ch</code>
+                    </div>
+                    <div class="ch-info-card">
+                        <span class="ch-info-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
+                        <small>Установка простая</small>
+                        <span class="ch-info-t">Закиньте файл скрипта в папку <code>moonloader</code></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title fade-in">Вопросы и ответы</h2>
+            <div class="faq-list">
+                <details class="faq-item fade-in">
+                    <summary>Что такое CapFight?</summary>
+                    <p>CapFight это онлайн-тренажёр капчи для Arizona RP и Rodina RP. Реалистичные режимы тренировки, уровни сложности, статистика прогресса и мобильная версия помогают быстрее и точнее вводить капчу.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Как улучшить скорость ввода капчи в Arizona/Rodina RP?</summary>
+                    <p>Тренируйтесь регулярно: начните с обычного режима и постепенно переходите к более сложным. Следите за прогрессом в статистике и ставьте новые рекорды скорости и точности.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Можно ли тренировать капчу с телефона?</summary>
+                    <p>Да. В CapFight есть мобильная капча как на Rodina и Arizona RP, а ввод можно делать с экранной цифровой клавиатуры или системной клавиатуры телефона.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Что такое Cap Helper?</summary>
+                    <p>Cap Helper это скрипт для MoonLoader для ловли домов и бизнесов на Rodina RP. В нём собраны HouseInfo и BusinessInfo, статистика ловли, тренировка капчи, метка на транспорт, карта на экране и другие функции.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Как установить Cap Helper?</summary>
+                    <p>Скачайте файл CapHelper.lua на этой странице и положите его в папку moonloader. В игре меню скрипта открывается командой /ch.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Для каких серверов подходит тренажёр?</summary>
+                    <p>Тренировка рассчитана на Arizona RP и Rodina RP. В меню тренировки можно переключаться между стилем Родины и Аризоны.</p>
+                </details>
+                <details class="faq-item fade-in">
+                    <summary>Какие режимы есть в тренировке капчи?</summary>
+                    <p>На странице тренировки есть режимы N/E, PayDay (уровни Low, Medium, Hard, Normal) и Fast, а также AutoZero, тренировка первого символа и имитация лага. Результаты видны в статистике: процент верных капч, средний ввод и рекорд.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="author" id="author">
+        <div class="container">
+            <div class="author-content fade-in">
+                <div class="author-avatar"><span>L</span><img src="img/avatar.png" alt="Luffich" onerror="this.remove()"></div>
+                <h2>Luffich</h2>
+                <p>Создатель CapFight - лучшего инструмента для тренировки капчи в Arizona/Rodina RP.</p>
+
+                <p class="inspired">
+                    Вдохновлён проектом
+                    <a href="https://www.blast.hk/threads/39350/" target="_blank" rel="noopener">Josip & kizn</a>,<br>
+                    база взята с <strong>XSoft</strong> и переработана под современный дизайн и функционал.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://t.me/motorcrycle" target="_blank" rel="noopener" class="social-link">Telegram</a>
+                    <a href="https://t.me/rodina_script" target="_blank" rel="noopener" class="social-link">Канал</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year">2025</span> | CapFight.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Полный просмотр стиля">
+        </div>
+    </div>
+</body>
+
+</html>
