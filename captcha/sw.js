@@ -1,4 +1,4 @@
-const CACHE = 'capfight-captcha-v4';
+const CACHE = 'capfight-captcha-v5';
 const PREFIX = 'capfight-captcha-';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const PRECACHE = [
