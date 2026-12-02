@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>reCAPTCHA</title>
+<style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    #rc { min-height: 78px; }
+</style>
+</head>
+<body>
+<div id="rc"></div>
+<script>
+(function () {
+    var key = new URLSearchParams(location.search).get('k') || '';
+    var origin = location.origin;
+    var lastH = 0;
+
+    function send(msg) { try { parent.postMessage(msg, origin); } catch (e) {} }
+
+    window.__cfRcReady = function () {
+        var g = window.grecaptcha && window.grecaptcha.enterprise;
+        if (!g) return;
+        g.ready(function () {
+            g.render('rc', {
+                sitekey: key,
+                theme: 'dark',
+                callback: function (t) { send({ cfRc: t }); },
+                'expired-callback': function () { send({ cfRc: '' }); },
+                'error-callback': function () { send({ cfRc: '' }); }
+            });
+        });
+    };
+
+    setInterval(function () {
+        var f = document.querySelector('iframe[src*="bframe"]');
+        var box = f && f.parentNode;
+        var open = box && box.style && box.style.visibility === 'visible';
+        var h = open ? 600 : 78;
+        if (h !== lastH) { lastH = h; send({ cfRcH: h }); }
+    }, 300);
+
+    var s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/enterprise.js?onload=__cfRcReady&render=explicit&hl=ru';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
