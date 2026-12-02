@@ -93,6 +93,7 @@ self.addEventListener('fetch', function (e) {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.pathname.indexOf('/api/') > -1) return;
+    if (url.pathname.indexOf('verify.html') > -1) return;
     const font = FONT_HOSTS.indexOf(url.hostname) > -1;
     if (url.origin !== self.location.origin && !font) return;
     e.respondWith(font ? cacheFirst(req) : networkFirst(req));
