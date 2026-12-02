@@ -2654,6 +2654,7 @@
             }
         }
 
+        if (abOn()) abNoise(ctx, canvas.width, canvas.height, '#1a222d', '#5b7c87', 3, 40, 18);
         document.getElementsByClassName('captchaDiv')[0].style.display = 'block';
         document.getElementsByClassName('typeDiv')[0].style.display = 'block';
         capAnchor();
@@ -2741,7 +2742,15 @@
             }
             const th = h * rrnd(0.10, 0.14);
             const tv = w * rrnd(0.17, 0.225);
-            drawBlockDigit(ctx, parseInt(text[i], 10), x, y, w, h, th, tv, rrnd(0.44, 0.5));
+            if (abOn()) {
+                ctx.save();
+                ctx.translate(x + w / 2, y + h / 2);
+                ctx.rotate(rrnd(-0.05, 0.05));
+                ctx.transform(1, 0, rrnd(-0.06, 0.06), 1, 0, 0);
+                ctx.translate(-(x + w / 2), -(y + h / 2));
+                drawBlockDigit(ctx, parseInt(text[i], 10), x, y, w, h, th, tv, rrnd(0.44, 0.5));
+                ctx.restore();
+            } else drawBlockDigit(ctx, parseInt(text[i], 10), x, y, w, h, th, tv, rrnd(0.44, 0.5));
         }
         ctx.restore();
     }
@@ -2973,6 +2982,38 @@
     const RSEG = {0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgecd',7:'abc',8:'abcdefg',9:'abcdfg'};
     const rrnd = function(a, b) { return a + Math.random() * (b - a); };
 
+    const ANTIBOT = true;
+    const abOn = function() { return ANTIBOT && !isMobile; };
+    function abNoise(c, W, H, ink, bg, nLines, nSpecks, nHoles) {
+        c.save();
+        c.lineCap = 'round';
+        for (let i = 0; i < nLines; i++) {
+            c.globalAlpha = rrnd(0.16, 0.3);
+            c.strokeStyle = ink;
+            c.lineWidth = rrnd(0.8, 1.6);
+            c.beginPath();
+            const y0 = rrnd(0.1, 0.9) * H, y1 = rrnd(0.1, 0.9) * H;
+            c.moveTo(rrnd(0, 0.08) * W, y0);
+            c.bezierCurveTo(rrnd(0.25, 0.4) * W, rrnd(0, 1) * H, rrnd(0.6, 0.75) * W, rrnd(0, 1) * H, rrnd(0.92, 1) * W, y1);
+            c.stroke();
+        }
+        for (let i = 0; i < nSpecks; i++) {
+            c.globalAlpha = rrnd(0.2, 0.5);
+            c.fillStyle = ink;
+            c.beginPath();
+            c.arc(rrnd(0, W), rrnd(0, H), rrnd(0.6, 1.5), 0, 6.2832);
+            c.fill();
+        }
+        c.globalAlpha = 1;
+        c.fillStyle = bg;
+        for (let i = 0; i < nHoles; i++) {
+            c.beginPath();
+            c.arc(rrnd(0.05, 0.95) * W, rrnd(0.15, 0.85) * H, rrnd(0.5, 1.1), 0, 6.2832);
+            c.fill();
+        }
+        c.restore();
+    }
+
     function rodinaDigit(x, d) {
         const s = 608 / 561 * 0.985, DX = 50 * s, DY = 40 * s * 0.955, Lh = 42 * s, Lv = 37 * s, T = 14 * s;
         const ox = d.cx - DX / 2, oy = d.cy - DY;
@@ -2980,8 +3021,11 @@
         const segs = RSEG[d.n];
         for (let i = 0; i < segs.length; i++) {
             const p = P[segs[i]];
-            if (p[0] === 'h') x.drawImage(segPick('h'), p[1] - Lh / 2, p[2] - T / 2, Lh, T);
-            else x.drawImage(segPick('v'), p[1] - T / 2, p[2] - Lv / 2, T, Lv);
+            const ab = abOn(), jx = ab ? rrnd(-0.9, 0.9) : 0, jy = ab ? rrnd(-0.9, 0.9) : 0, kk = ab ? rrnd(0.96, 1.04) : 1;
+            if (ab) x.globalAlpha = rrnd(0.86, 1);
+            if (p[0] === 'h') x.drawImage(segPick('h'), p[1] - Lh * kk / 2 + jx, p[2] - T / 2 + jy, Lh * kk, T);
+            else x.drawImage(segPick('v'), p[1] - T / 2 + jx, p[2] - Lv * kk / 2 + jy, T, Lv * kk);
+            if (ab) x.globalAlpha = 1;
         }
     }
 
@@ -3017,7 +3061,20 @@
             const cv = document.getElementById('rpCanvas'), x = cv.getContext('2d');
             x.setTransform(2, 0, 0, 2, 0, 0);
             x.drawImage(RP.bg, 0, 0, 608, 146);
-            rpDigits.forEach(function(d) { rodinaDigit(x, d); });
+            rpDigits.forEach(function(d) {
+                if (abOn()) {
+                    x.save();
+                    x.translate(d.cx, d.cy);
+                    x.rotate(rrnd(-0.06, 0.06));
+                    x.transform(1, 0, rrnd(-0.07, 0.07), 1, 0, 0);
+                    const q = rrnd(0.94, 1.06);
+                    x.scale(q, q);
+                    x.translate(-d.cx, -d.cy);
+                    rodinaDigit(x, d);
+                    x.restore();
+                } else rodinaDigit(x, d);
+            });
+            if (abOn()) abNoise(x, 608, 146, segColor, '#0b1014', 3, 34, 0);
         }
         document.getElementById('shlepacomeback').value = '';
         document.getElementById('rpToast').innerHTML = '';
