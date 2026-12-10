@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://capfight.xyz/sitemap.xml
+Sitemap: https://capfight.xyz/sitemap-main.xml
