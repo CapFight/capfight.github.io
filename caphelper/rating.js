@@ -59,7 +59,7 @@
       if (!data.rows.length) return msg(board, 'Здесь пока пусто. Поймайте первым с Cap Helper и займите верхнюю строчку.');
       const th = (i, t) => `<th title="${t}">${i}<span>${t}</span></th>`;
       board.innerHTML = `<div class="chp-scroll"><table class="chp-table"><thead><tr><th>№</th><th>Игрок</th>${th(HOUSE, 'Дома')}${th(BIZ, 'Бизнесы')}${th(FLAT, 'Квартиры')}<th>Всего</th></tr></thead><tbody>` +
-        data.rows.map((r) => `<tr class="t${+r.rank}"><td>${r.rank <= 3 ? CROWN : +r.rank}</td><td>${esc(r.nick)}</td><td>${+r.houses}</td><td>${+r.businesses}</td><td>${+r.flats}</td><td>${+r.total}</td></tr>`).join('') +
+        data.rows.slice(0, 10).map((r) => `<tr class="t${+r.rank}"><td>${r.rank <= 3 ? CROWN : +r.rank}</td><td>${esc(r.nick)}</td><td>${+r.houses}</td><td>${+r.businesses}</td><td>${+r.flats}</td><td>${+r.total}</td></tr>`).join('') +
         '</tbody></table></div>';
     } catch (e) { if (my === req) msg(board, 'Не удалось загрузить рейтинг. Обновите страницу чуть позже.'); }
   }
