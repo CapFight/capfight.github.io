@@ -62,7 +62,7 @@ button.chp-d:hover,.chp-d.lead{border-color:var(--ac)}
 .chp-filter{margin-bottom:14px}
 .chp-seg button,.chp-filter button{padding:8px 14px;border-radius:11px;border:1px solid color-mix(in srgb,var(--ac) 20%,transparent);background:transparent;color:var(--mut);font:700 .82rem Montserrat,sans-serif;cursor:pointer}
 .chp-seg button[aria-pressed=true],.chp-filter button[aria-pressed=true]{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.chp-scroll{overflow:auto;max-height:560px}
+.chp-scroll{overflow-x:auto}
 .chp-table{width:100%;border-collapse:separate;border-spacing:0 6px;color:var(--tx);font-weight:700}
 .chp-table th{font-size:.78rem;color:var(--mut);padding:4px 10px;text-align:right}
 .chp-table th svg{vertical-align:middle;margin-right:5px}
