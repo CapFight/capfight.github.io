@@ -79,13 +79,14 @@ button.chp-d:hover,.chp-d.lead{border-color:var(--ac)}
 .chp-empty{grid-column:1/-1;padding:22px;text-align:center;color:var(--mut);font-weight:600}
 @media (max-width:1000px){.chp-dist{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.chp-box{padding:14px}.chp-table{font-size:.8rem}.chp-table td,.chp-table th{padding-left:6px;padding-right:6px}.chp-table th span{display:none}.chp-table td:first-child{width:36px}}
+@media (max-width:1000px){
 .chp-live,.chp-live *{box-sizing:border-box}
-.chp-live .container,.chp-box,.chp-d,#chBoard{min-width:0;max-width:100%}
-.chp-dist{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chp-box,.chp-d,#chBoard{min-width:0;max-width:100%}
 .chp-d{width:100%;overflow:hidden}
 .chp-d div span{min-width:0;overflow-wrap:anywhere}
 .chp-d small{flex-wrap:wrap;gap:2px 8px}
 .chp-table td:nth-child(2){overflow-wrap:anywhere}
+}
 @media (max-width:1000px){.chp-dist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.chp-d{padding:11px}.chp-d div{font-size:.82rem}.chp-d div b{font-size:1.05rem}.chp-d small{font-size:.68rem}.chp-head h2{font-size:1rem}.chp-seg{width:100%}.chp-seg button{flex:1}.chp-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chp-filter button{padding:8px 4px}.chp-filter button:first-child{grid-column:1/-1}.chp-table{table-layout:fixed;font-size:.76rem}.chp-table th,.chp-table td{padding-left:3px;padding-right:3px}.chp-table th:first-child{width:30px}.chp-table th:nth-child(n+3){width:34px}.chp-table th:last-child{width:42px;font-size:.68rem}}
 @media (max-width:380px){.chp-dist{grid-template-columns:minmax(0,1fr)}.chp-box{padding:10px}}
