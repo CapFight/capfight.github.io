@@ -76,6 +76,7 @@
     let captchaLagStatus = 0;
     let captchaLagHelp = 0;
     let captchaLagWaiting = 0;
+    let lagOpenT = null;
     let captchaTimer = -1;
     let capTok = 0;
     let firstSymbolTimer = -1;
@@ -486,7 +487,7 @@
     }
 
     function lagTag() {
-        return ' [лаг: скачков ' + lagSt.spk + ', потеряно ' + lagSt.lost + '; в статистику не идёт]';
+        return ' [лаг: скачков ' + lagSt.spk + ', потеряно ' + lagSt.lost + ']';
     }
 
     function lagKick() {
@@ -540,7 +541,7 @@
         h += '<div class="lgSec"><b>Скачки пинга</b><small>Во время ввода цифры иногда зависают на 0.15–0.5 с и потом появляются разом.</small>' + lagChips('s', lagSpike) + '</div>';
         h += '<div class="lgSec"><b>Потеря нажатий</b><small>Нажатая цифра не доходит и не появляется, её надо ввести заново.</small>' + lagChips('l', lagLoss) + '</div>';
         h += '<button type="button" class="lgReset" data-lg="reset">Выключить весь Lag</button>';
-        h += '<div class="lgNote">Работает в режимах N/E и PayDay. Капчи, в которых сработали скачки или потеря нажатий, не идут в рекорды, статистику, слабые цифры и челлендж дня. Пинг на статистику не влияет.</div>';
+        h += '<div class="lgNote">Работает в режимах N/E и PayDay. Капчи с лагом идут в рекорды и статистику.</div>';
         m.innerHTML = '<div class="cfsBox">' + h + '</div>';
         const nb = m.querySelector('.cfsBox');
         if (nb) nb.scrollTop = scTop;
@@ -593,11 +594,16 @@
         openLag();
     }
 
+    function lagCancel() {
+        clearTimeout(lagOpenT);
+        captchaLagWaiting = 0;
+    }
+
     function captchaLagged() {
         if (captchaLagStatus && lagPing) {
             if (!captchaLagWaiting) {
                 captchaOpenDelay = lagDelay();
-                setTimeout(captchaOpen, captchaOpenDelay);
+                lagOpenT = setTimeout(captchaOpen, captchaOpenDelay);
                 captchaLagWaiting = 1
             }
         } else {
@@ -686,7 +692,7 @@
         distFeedClear();
     }
 
-    function capFx() { return capLagFx || capDist || !!onl; }
+    function capFx() { return !!onl; }
 
     function distBtn() {
         const b = gid('distractMode');
@@ -699,7 +705,7 @@
         distLvl = (distLvl + 1) % 4;
         cfSaveCfg();
         distBtn();
-        typeChat('[Отвлечение] Спам в чате во время капчи: ' + DIST_LBL[distLvl] + (distLvl ? '. Такие капчи не идут в рекорды и статистику' : ''));
+        typeChat('[Отвлечение] Спам в чате во время капчи: ' + DIST_LBL[distLvl] + (distLvl ? '' : ''));
     }
 
     function chatText() {
@@ -1392,7 +1398,7 @@
     if (!fa || !Array.isArray(fa.a)) fa = freshFa();
     let rxVar = 0, faTarget = 0, faLast = 0, faTimers = [], faS = {st: 0, f: 0, m: 0};
     let statsF = {st: '', m: -1, b: 0, k: ''};
-    function histFilt(h) { return !h.f && (!h.b === !statsF.b) && (!statsF.st || h.st === statsF.st) && (!statsF.k || h.k === statsF.k) && (statsF.m < 0 || h.m === statsF.m); }
+    function histFilt(h) { return !h.f && (!statsF.b || h.b) && (!statsF.st || h.st === statsF.st) && (!statsF.k || h.k === statsF.k) && (statsF.m < 0 || h.m === statsF.m); }
 
     let blindSec = 0, capBlind = 0, blindTok = 0, blindTimer = null;
     let lagPing = 0, lagSpike = 0, lagLoss = 0;
@@ -1412,7 +1418,7 @@
     if (cfCfg.bc >= 1 && cfCfg.bc <= 4) botCount = cfCfg.bc | 0;
     if (cfCfg.pm === 'normal' || cfCfg.pm === 'custom') paydayMode = cfCfg.pm;
     else if (botReactionTimes[cfCfg.pm]) { botReactionTimes.custom = botReactionTimes[cfCfg.pm]; paydayMode = 'custom'; }
-    function cfSaveCfg() { svJ('cf_cfg', {az: autoZeroStatus, lag: captchaLagStatus, lp: lagPing, ls: lagSpike, ll: lagLoss, weak: weakStatus, bl: blindSec, pm: paydayMode, bs: botReactionTimes.custom, bc: botCount, dl: distLvl}); }
+    function cfSaveCfg() { const L = (onl && onl.lag) || {p: lagPing, s: lagSpike, l: lagLoss}; svJ('cf_cfg', {az: autoZeroStatus, lag: (L.p || L.s || L.l) ? 1 : 0, lp: L.p, ls: L.s, ll: L.l, weak: weakStatus, bl: blindSec, pm: paydayMode, bs: botReactionTimes.custom, bc: botCount, dl: distLvl}); }
     function cfApplyCfg() {
         lagBtn();
         distBtn();
@@ -1425,7 +1431,7 @@
         hist.push({t: Date.now(), s: sessionId, v: ok ? 1 : 0, ms: ms, f: fs, m: mode, st: captchaStyle === 'rodina' ? 'r' : 'a', b: capBlind, k: kbTag()});
         if (hist.length > HIST_MAX) hist = hist.slice(-HIST_MAX);
         svJ('cf_hist', hist);
-        if (!fs && !capBlind) {
+        if (!fs) {
             for (let i = 0; i < exp.length; i++) {
                 if (i >= inp.length) break;
                 const d = parseInt(exp[i], 10);
@@ -1456,7 +1462,7 @@
     }
     function d05(v) { return parseFloat((Math.round(v / 0.05) * 0.05).toFixed(2)); }
     function dBase() {
-        const t = hist.filter(function(h) { return !h.f && !h.b && h.v && h.ms > 0; }).slice(-100).map(function(h) { return h.ms; }).sort(function(a, b) { return a - b; });
+        const t = hist.filter(function(h) { return !h.f && h.v && h.ms > 0; }).slice(-100).map(function(h) { return h.ms; }).sort(function(a, b) { return a - b; });
         if (t.length < 15) return 1.8;
         return Math.max(0.9, Math.min(4, pctl(t, 0.5)));
     }
@@ -1796,13 +1802,7 @@
         blindSec = o[(o.indexOf(blindSec) + 1) % o.length];
         cfSaveCfg();
         blindBtn();
-        typeChat(blindSec ? 'Слепой режим: цифры пропадают через ' + blindSec.toFixed(1) + ' с, вводи по памяти. Эти капчи считаются отдельно (в статистике чип «Слепой»)' + (firstSymbolTrainingStatus ? '. С тренировкой 1-го символа не работает' : '') : 'Слепой режим выключен');
-    }
-
-    function blindBest() {
-        let b = -1;
-        hist.forEach(function(h) { if (h.b && h.v && !h.f && (b < 0 || h.ms < b)) b = h.ms; });
-        return b;
+        typeChat(blindSec ? 'Слепой режим: цифры пропадают через ' + blindSec.toFixed(1) + ' с, вводи по памяти' + (firstSymbolTrainingStatus ? '. С тренировкой 1-го символа не работает' : '') : 'Слепой режим выключен');
     }
 
     function blindHide() {
@@ -2295,7 +2295,7 @@
         const fSt = seg('Стиль', chip('st:', 'Все', !statsF.st) + chip('st:r', 'Родина', statsF.st === 'r') + chip('st:a', 'Аризона', statsF.st === 'a'));
         const fMd = seg('Режим', chip('m:-1', 'Все', statsF.m < 0) + chip('m:0', 'N/E', statsF.m === 0) + chip('m:1', 'PayDay', statsF.m === 1) + chip('m:2', 'Fast', statsF.m === 2) + chip('m:4', 'Выживание', statsF.m === 4) + chip('m:5', 'Спринт', statsF.m === 5));
         const fKb = seg('Клавиатура', chip('k:', 'Все', !statsF.k) + chip('k:k', 'ПК', statsF.k === 'k') + chip('k:p', 'Экранная', statsF.k === 'p') + chip('k:s', 'Системная', statsF.k === 's'));
-        const fBl = seg('Капчи', chip('b:0', 'Обычные', !statsF.b) + chip('b:1', 'Слепой', !!statsF.b));
+        const fBl = seg('Капчи', chip('b:0', 'Все', !statsF.b) + chip('b:1', 'Слепой', !!statsF.b));
         const tab = function(i, label) { return '<button type="button" data-tab="' + i + '" class="' + (statsTab === i ? 'on' : '') + '">' + label + '</button>'; };
 
         let h = '<div class="cfsTop"><div class="cfsHead"><h2>Статистика</h2><button data-cfs="close" type="button">✕</button></div>';
@@ -2851,7 +2851,6 @@
         if (cType == 1) {
             let expectedCaptcha = morgen + "";
             let userInput = captchaData;
-            let blRec = false;
 
             if (firstSymbolTrainingStatus) {
                 captchaValid = (expectedCaptcha[0] == userInput[0]);
@@ -2871,9 +2870,7 @@
             } else {
                 captchaValid = (expectedCaptcha == userInput);
 
-                if (capBlind) {
-                    if (captchaValid) { const bb = blindBest(); blRec = bb < 0 || captchaTime < bb; }
-                } else if (!capFx()) {
+                if (!capFx()) {
                 cfNormTotal++;
                 localStorage.setItem("cf_norm_total", cfNormTotal);
 
@@ -2921,7 +2918,6 @@
             }
 
             let isRecord = false;
-            if (blRec) isRecord = true;
             if (captchaValid) {
                 if (firstSymbolTrainingStatus) {
                     if (captchaTime < cfFirstBest || cfFirstBest == -1) {
@@ -2931,7 +2927,7 @@
                         newRecordX();
                         addRec('cf_recs_f', recFirst, cfFirstBest);
                     }
-                } else if (!capBlind && !capFx()) {
+                } else if (!capFx()) {
                     if (captchaTime < cfNormBest || cfNormBest == -1) {
                         isRecord = true;
                         cfNormBest = captchaTime;
@@ -2942,13 +2938,13 @@
                 }
             };
 
-            if (captchaValid && !firstSymbolTrainingStatus && (onl || fakeStatus != 1) && mode < 3 && (expectedCaptcha.length === 5 || (isMobile && captchaStyle === 'rodina' && expectedCaptcha.length === 7)) && window.CFB.onSolo) window.CFB.onSolo(captchaTime, captchaStyle, !capBlind && !capLagFx && !capDist && (onl || !weakStatus) && !captchaLagStatus, isRecord);
+            if (captchaValid && !firstSymbolTrainingStatus && (onl || fakeStatus != 1) && mode < 3 && (expectedCaptcha.length === 5 || (isMobile && captchaStyle === 'rodina' && expectedCaptcha.length === 7)) && window.CFB.onSolo) window.CFB.onSolo(captchaTime, captchaStyle, true, isRecord);
 
             if (firstSymbolTrainingStatus) {
                 let morgenString = morgen + "";
                 typeChat((isRecord ? "[РЕКОРД] " : "") + "Первый символ введен " + (captchaValid ? "" : "не") + "верно (" + morgenString[0] + '|' + (captchaData[0] || 'нет') + ') за ' + captchaTime + "s (первая цифра: " + (firstSymbol != 0 ? firstSymbol + "s" : "нет") + (mode == 1 ? timeReact : "") + ")");
             } else {
-                typeChat((isRecord ? "[РЕКОРД] " : "") + "Капча введена " + (captchaValid ? "" : "не") + "верно (" + expectedCaptcha + '|' + captchaData + ') за ' + captchaTime + "s (первая цифра: " + (firstSymbol != 0 ? firstSymbol + "s" : "нет") + (mode == 1 ? timeReact : "") + ")" + (capBlind ? " [слепой]" : "") + (capLagFx ? lagTag() : "") + (capDist ? " [отвлечение; в статистику не идёт]" : ""));
+                typeChat((isRecord ? "[РЕКОРД] " : "") + "Капча введена " + (captchaValid ? "" : "не") + "верно (" + expectedCaptcha + '|' + captchaData + ') за ' + captchaTime + "s (первая цифра: " + (firstSymbol != 0 ? firstSymbol + "s" : "нет") + (mode == 1 ? timeReact : "") + ")" + (capBlind ? " [слепой]" : "") + (capLagFx ? lagTag() : "") + (capDist ? " [отвлечение]" : ""));
             }
         }
 
@@ -2963,7 +2959,7 @@
         let ctx = canvas.getContext("2d");
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (mode == 1) {
+        if (mode == 1 && !(onl && cType != 1)) {
             timeReact = ", открыта за " + reaction + "s";
             paydayOff();
             if (!stopStatus) {
@@ -3642,7 +3638,8 @@
             if (firstSymbolTrainingStatus) firstSymbolTraining();
             quiet = 1; modeP(); quiet = 0;
             if (mode !== 1) return false;
-            onl = {pm: paydayMode, fast: !!fast, leaving: 0};
+            onl = {pm: paydayMode, fast: !!fast, leaving: 0, lag: {p: lagPing, s: lagSpike, l: lagLoss}};
+            lagPing = lagSpike = lagLoss = captchaLagStatus = 0; lagBtn();
             paydayMode = 'normal'; pdSync();
             fakeStatus = 0; paydayDo = 1; stopStatus = 0; paydayHelp = 1; paydayStatus = 0;
             if (fast) gid('houseSale').style.display = 'none';
@@ -3651,8 +3648,9 @@
         },
         house: function(code, fast, h) {
             if (!onl) return;
+            lagCancel();
             if (captchaStatus) captchaClose(0);
-            fakeStatus = 1; fCaptcha = parseInt(code, 10);
+            fakeStatus = 1; fCaptcha = String(code);
             paydayHelp = 1; paydayStatus = 1; reactionTimer = Date.now();
             if (fast) { captchaLagged(); return; }
             h = h || [];
@@ -3667,6 +3665,7 @@
         },
         end: function(owner) {
             if (!onl) return;
+            lagCancel();
             if (captchaStatus) captchaClose(0);
             fakeStatus = 0;
             paydayOff(); paydayHelp = 1; paydayDo = 1;
@@ -3676,8 +3675,12 @@
         leave: function() {
             if (!onl) return;
             onl.leaving = 1;
+            lagCancel();
             if (onl.fx) window.CFB.fx(null);
             if (captchaStatus) captchaClose(0);
+            paydayOff();
+            lagPing = onl.lag.p; lagSpike = onl.lag.s; lagLoss = onl.lag.l;
+            captchaLagStatus = (lagPing || lagSpike || lagLoss) ? 1 : 0; lagBtn();
             fakeStatus = 0;
             paydayMode = onl.pm; pdSync();
             document.body.classList.remove('net-on');
