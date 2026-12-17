@@ -5,6 +5,7 @@
     let captchaStyle = (function() { try { return localStorage.getItem('cf_style') === 'arizona' ? 'arizona' : 'rodina'; } catch (e) { return 'rodina'; } })();
     let azNew = (function() { try { return localStorage.getItem('cf_azn') !== '0'; } catch (e) { return true; } })();
     let segColor = (function() { try { const v = localStorage.getItem('cf_seg'); if (v === 'green') return '#25e04a'; if (/^#[0-9a-f]{6}$/i.test(v || '')) return v.toLowerCase(); } catch (e) {} return '#ffffff'; })();
+    let rpAlt = (function() { try { return localStorage.getItem('cf_rpv') === '1'; } catch (e) { return false; } })();
     let installEv = null;
     window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
@@ -3016,16 +3017,20 @@
     }
 
     function rodinaDigit(x, d) {
-        const s = 608 / 561 * 0.985, DX = 50 * s, DY = 40 * s * 0.955, Lh = 42 * s, Lv = 37 * s, T = 14 * s;
+        const s = 608 / 561 * 0.985;
+        const DX = rpAlt ? 50 : 50 * s, DY = rpAlt ? 40.5 : 40 * s * 0.955, Lh = rpAlt ? 44 : 42 * s, Lv = rpAlt ? 39.5 : 37 * s;
+        const T = rpAlt ? 15 : 14 * s, Tv = rpAlt ? 17 : T;
         const ox = d.cx - DX / 2, oy = d.cy - DY;
         const P = {a:['h',ox+DX/2,oy], g:['h',ox+DX/2,oy+DY], d:['h',ox+DX/2,oy+2*DY], f:['v',ox,oy+DY/2], b:['v',ox+DX,oy+DY/2], e:['v',ox,oy+1.5*DY], c:['v',ox+DX,oy+1.5*DY]};
         const segs = RSEG[d.n];
         for (let i = 0; i < segs.length; i++) {
             const p = P[segs[i]];
-            const ab = abOn(), jx = ab ? rrnd(-0.9, 0.9) : 0, jy = ab ? rrnd(-0.9, 0.9) : 0, kk = ab ? rrnd(0.96, 1.04) : 1;
+            const ab = !rpAlt && abOn(), jx = ab ? rrnd(-0.9, 0.9) : 0, jy = ab ? rrnd(-0.9, 0.9) : 0, kk = ab ? rrnd(0.96, 1.04) : 1;
             if (ab) x.globalAlpha = rrnd(0.86, 1);
-            if (p[0] === 'h') x.drawImage(segPick('h'), p[1] - Lh * kk / 2 + jx, p[2] - T / 2 + jy, Lh * kk, T);
-            else x.drawImage(segPick('v'), p[1] - T / 2 + jx, p[2] - Lv * kk / 2 + jy, T, Lv * kk);
+            const h = p[0] === 'h', w = h ? Lh * kk : Tv, ht = h ? T : Lv * kk;
+            const px = p[1] - w / 2 + jx, py = p[2] - ht / 2 + jy;
+            if (rpAlt) { x.fillStyle = segColor; x.fillRect(px, py, w, ht); }
+            else x.drawImage(segPick(p[0]), px, py, w, ht);
             if (ab) x.globalAlpha = 1;
         }
     }
@@ -3045,8 +3050,22 @@
         document.getElementById('rpMobIn').innerHTML = h;
     }
 
+    function rpMobSeg(el, c) {
+        el.textContent = '';
+        const cv = document.createElement('canvas');
+        cv.width = 608; cv.height = 146;
+        cv.style.cssText = 'display:block;width:100%;height:auto';
+        el.appendChild(cv);
+        const x = cv.getContext('2d'), gap = Math.min(110, 560 / c.length);
+        x.drawImage(RP.bg, 0, 0, 608, 146);
+        if (abOn()) abNoise(x, 608, 146, segColor, '#000', 3, 34, 0);
+        for (let i = 0; i < c.length; i++) rodinaDigit(x, {n: parseInt(c[i]), cx: 304 + (i - (c.length - 1) / 2) * gap, cy: 73});
+    }
+
     function rpMobDraw(c) {
         const el = gid('rpMobCode');
+        el.style.background = rpAlt ? '#000' : '';
+        if (rpAlt) { rpMobSeg(el, String(c)); return; }
         if (!abOn()) { el.textContent = c; return; }
         el.textContent = '';
         const cs = getComputedStyle(el);
@@ -3087,6 +3106,7 @@
         morgen = c; rpCode = c; rpInput = ''; rpErr = 0; rpActive = 1;
         const panel = document.getElementById('rodinaPanel');
         panel.classList.toggle('mob', isMobile);
+        panel.querySelector('.rp').style.background = rpAlt ? '#000' : '';
         if (isMobile) {
             document.getElementById('rpMobCode').textContent = '';
         } else {
@@ -3095,8 +3115,9 @@
             const cv = document.getElementById('rpCanvas'), x = cv.getContext('2d');
             x.setTransform(2, 0, 0, 2, 0, 0);
             x.drawImage(RP.bg, 0, 0, 608, 146);
+            if (abOn() && rpAlt) abNoise(x, 608, 146, segColor, '#000', 3, 34, 0);
             rpDigits.forEach(function(d) {
-                if (abOn()) {
+                if (abOn() && !rpAlt) {
                     x.save();
                     x.translate(d.cx, d.cy);
                     x.rotate(rrnd(-0.06, 0.06));
@@ -3108,7 +3129,7 @@
                     x.restore();
                 } else rodinaDigit(x, d);
             });
-            if (abOn()) abNoise(x, 608, 146, segColor, '#0b1014', 3, 34, 0);
+            if (abOn() && !rpAlt) abNoise(x, 608, 146, segColor, '#0b1014', 3, 34, 0);
         }
         document.getElementById('shlepacomeback').value = '';
         document.getElementById('rpToast').innerHTML = '';
@@ -3304,7 +3325,7 @@
         g.clearRect(0, 0, W, H);
         if (RP.bg && RP.bg.complete && RP.bg.naturalWidth) g.drawImage(RP.bg, 0, 0, W, H);
         else { g.fillStyle = '#101014'; g.fillRect(0, 0, W, H); }
-        const s = 608 / 561 * 0.985, DX = 50 * s, DY = 40 * s * 0.955, Lh = 42 * s, Lv = 37 * s, T = 14 * s;
+        const s = 608 / 561 * 0.985, DX = 50 * s, DY = 40 * s * 0.955, Lh = 42 * s, Lv = 37 * s, T = (rpAlt ? 15.5 : 14) * s;
         const k = H / 146 * 0.9, nums = [3, 8, 5, 0, 7], gap = DX * 1.6 * k, x0 = W / 2 - gap * (nums.length - 1) / 2;
         const hI = segTint('h', segColor), vI = segTint('v', segColor);
         nums.forEach(function(n, idx) {
@@ -3312,7 +3333,11 @@
             const P = {a:['h',ox+DX*k/2,oy], g:['h',ox+DX*k/2,oy+DY*k], d:['h',ox+DX*k/2,oy+2*DY*k], f:['v',ox,oy+DY*k/2], b:['v',ox+DX*k,oy+DY*k/2], e:['v',ox,oy+1.5*DY*k], c:['v',ox+DX*k,oy+1.5*DY*k]};
             RSEG[n].split('').forEach(function(l) {
                 const p = P[l];
-                if (p[0] === 'h') g.drawImage(hI, p[1] - Lh * k / 2, p[2] - T * k / 2, Lh * k, T * k);
+                if (rpAlt) {
+                    const w = (p[0] === 'h' ? Lh : T) * k, ht = (p[0] === 'h' ? T : Lv) * k;
+                    g.fillStyle = segColor; g.fillRect(p[1] - w / 2, p[2] - ht / 2, w, ht);
+                }
+                else if (p[0] === 'h') g.drawImage(hI, p[1] - Lh * k / 2, p[2] - T * k / 2, Lh * k, T * k);
                 else g.drawImage(vI, p[1] - T * k / 2, p[2] - Lv * k / 2, T * k, Lv * k);
             });
         });
@@ -3398,9 +3423,9 @@
         document.body.classList.toggle('az-new', az && azNew);
         const b = document.getElementById('azViewBtn');
         if (!b) return;
-        b.style.display = az ? '' : 'none';
-        b.textContent = 'Вид капчи: ' + (azNew ? 'новый' : 'старый');
-        b.classList.toggle('btnSelected', azNew);
+        b.style.display = '';
+        b.textContent = 'Вид капчи: ' + (az ? (azNew ? 'новый' : 'старый') : (rpAlt ? 'замена' : 'обычный'));
+        b.classList.toggle('btnSelected', az ? azNew : rpAlt);
     }
 
     function setAzView(n) {
@@ -3409,6 +3434,14 @@
         try { localStorage.setItem('cf_azn', n ? '1' : '0'); } catch (e) {}
         azViewSync();
         typeChat('Вид капчи Аризоны: ' + (n ? 'новый' : 'старый'));
+    }
+
+    function setRpView(n) {
+        if (captchaStatus) { typeChat('Закройте капчу, чтобы сменить вид'); return; }
+        rpAlt = n;
+        try { localStorage.setItem('cf_rpv', n ? '1' : '0'); } catch (e) {}
+        azViewSync();
+        typeChat('Вид капчи Родины: ' + (n ? 'замена' : 'обычный'));
     }
 
     function setStyle(s) {
@@ -3706,7 +3739,7 @@
         document.getElementById('chatGen').onclick = chatGen;
         document.getElementById('changeKey').onclick = changeKey;
         document.getElementById('themeToggle').onclick = switchTheme;
-        document.getElementById('azViewBtn').onclick = function() { setAzView(!azNew); };
+        document.getElementById('azViewBtn').onclick = function() { if (captchaStyle === 'rodina') setRpView(!rpAlt); else setAzView(!azNew); };
         document.getElementById('segColorBtn').onclick = segPickerOpen;
         document.getElementById('kbSwitch').onclick = function(e) { const b = e.target.closest('button[data-k]'); if (b) setKb(b.getAttribute('data-k')); };
         document.getElementById('styleSwitch').onclick = function(e) { const b = e.target.closest('button[data-s]'); if (b) setStyle(b.getAttribute('data-s')); };
