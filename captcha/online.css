@@ -149,7 +149,7 @@ body.cap-on #netHud{opacity:0;pointer-events:none}
 #netHud .nhMsg.go{color:var(--cok)}
 #netHud .nhMsg.bad{color:var(--cbad)}
 
-body.net-on #autoZero,body.net-on #paydayModeContainer,body.net-on #pdChips,body.net-on #stopP,body.net-on #chatGen,body.net-on #mobileStopBtn,body.net-on #modeBtn,body.net-on #modeMenu{display:none!important}
+body.net-on #autoZero,body.net-on #paydayModeContainer,body.net-on #pdChips,body.net-on #stopP,body.net-on #chatGen,body.net-on #mobileStopBtn,body.net-on #captchaLag,body.net-on #modeBtn,body.net-on #modeMenu{display:none!important}
 #onlineBtn.live{border-color:var(--cok)}
 #onlineBtn.live::before{background:var(--cok)!important;box-shadow:0 0 8px var(--cok)}
 
